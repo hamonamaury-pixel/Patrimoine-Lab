@@ -1,0 +1,14 @@
+{
+  "name": "patrimoine-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Module pédagogique de simulation et de profilage patrimonial, indépendant de ChatGPT.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "evaluate:ai": "node scripts/evaluate-ai.mjs"
+  }
+}

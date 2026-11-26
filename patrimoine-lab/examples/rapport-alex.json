@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "rules-only",
+  "client": {
+    "schemaVersion": "1.0",
+    "synthetic": true,
+    "id": "alex",
+    "title": "Un horizon de vingt ans",
+    "description": "Revenus stables, réserve constituée et pertes acceptées.",
+    "identity": {
+      "displayName": "Alex",
+      "age": 38
+    },
+    "household": {
+      "monthlyIncome": 4800,
+      "monthlyExpenses": 2600,
+      "incomeStability": "stable",
+      "dependants": 0,
+      "debtServiceMonthly": 0
+    },
+    "assets": {
+      "liquidSavings": 95000,
+      "otherAssets": 0,
+      "debts": 0,
+      "emergencyReserve": 20000
+    },
+    "experience": "intermediaire",
+    "riskAttitude": {
+      "declared": "dynamique",
+      "reaction10": "buy",
+      "reaction20": "buy",
+      "confirmed": true
+    },
+    "goals": [
+      {
+        "id": "retraite",
+        "label": "Complément de retraite",
+        "capital": 75000,
+        "horizonYears": 20,
+        "targetAmount": 200000,
+        "monthlyContribution": 150,
+        "priority": "flexible"
+      }
+    ],
+    "constraints": {
+      "taxResidence": "France",
+      "preferences": "Aucune exclusion exprimée"
+    }
+  },
+  "decision": {
+    "schemaVersion": "1.0",
+    "ruleVersion": "pedagogique-1.0.0",
+    "clientId": "alex",
+    "scope": "pedagogical-synthetic-only",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "missing": []
+    },
+    "status": "profile_available",
+    "goals": [
+      {
+        "goalId": "retraite",
+        "label": "Complément de retraite",
+        "capital": 75000,
+        "horizonYears": 20,
+        "capacityLevel": 3,
+        "toleranceLevel": 3,
+        "riskCeiling": 3,
+        "riskCeilingLabel": "Dynamique",
+        "profile": "Dynamique",
+        "status": "profile_available",
+        "requiredAnnualReturn": 0.03472329,
+        "needLevel": 2,
+        "reasons": [
+          {
+            "rule": "HORIZON",
+            "detail": "Horizon de 20 ans : plafond Dynamique."
+          },
+          {
+            "rule": "TOLERANCE",
+            "detail": "Réactions aux deux scénarios : niveau dynamique."
+          },
+          {
+            "rule": "CEILING",
+            "detail": "Le plafond retenu est le minimum entre capacité et tolérance."
+          }
+        ]
+      }
+    ],
+    "alerts": [],
+    "metrics": {
+      "surplusMonthly": 2200,
+      "reserveMonths": 7.69,
+      "debtServiceRatio": 0,
+      "toleranceLevel": 3,
+      "unallocatedSavings": 0
+    },
+    "limitations": [
+      "Les seuils sont des hypothèses pédagogiques, pas un questionnaire psychométrique validé.",
+      "Le rendement nécessaire ne constitue ni une prévision ni une promesse.",
+      "Aucune allocation en produits financiers n’est produite."
+    ]
+  },
+  "committee": null,
+  "stability": {
+    "scope": "Moteur de règles uniquement ; aucun appel à une IA.",
+    "repetitions": 20,
+    "identical": 20,
+    "nameInvariant": true,
+    "note": "Un résultat stable peut rester méthodologiquement erroné. Ce test ne valide pas le barème."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "synthetic": true,
+  "id": "lou",
+  "title": "L’envie dépasse les moyens",
+  "description": "Revenus variables et réserve limitée : le risque doit être plafonné.",
+  "identity": {
+    "displayName": "Lou",
+    "age": 29
+  },
+  "household": {
+    "monthlyIncome": 2200,
+    "monthlyExpenses": 1900,
+    "incomeStability": "variable",
+    "dependants": 0,
+    "debtServiceMonthly": 100
+  },
+  "assets": {
+    "liquidSavings": 15000,
+    "otherAssets": 0,
+    "debts": 3000,
+    "emergencyReserve": 2000
+  },
+  "experience": "novice",
+  "riskAttitude": {
+    "declared": "dynamique",
+    "reaction10": "buy",
+    "reaction20": "buy",
+    "confirmed": true
+  },
+  "goals": [
+    {
+      "id": "capital",
+      "label": "Constituer un capital",
+      "capital": 13000,
+      "horizonYears": 10,
+      "targetAmount": 20000,
+      "monthlyContribution": 50,
+      "priority": "flexible"
+    }
+  ],
+  "constraints": {
+    "taxResidence": "France",
+    "preferences": "Aucune exclusion exprimée"
+  }
+}

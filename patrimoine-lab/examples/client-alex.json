@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "synthetic": true,
+  "id": "alex",
+  "title": "Un horizon de vingt ans",
+  "description": "Revenus stables, réserve constituée et pertes acceptées.",
+  "identity": {
+    "displayName": "Alex",
+    "age": 38
+  },
+  "household": {
+    "monthlyIncome": 4800,
+    "monthlyExpenses": 2600,
+    "incomeStability": "stable",
+    "dependants": 0,
+    "debtServiceMonthly": 0
+  },
+  "assets": {
+    "liquidSavings": 95000,
+    "otherAssets": 0,
+    "debts": 0,
+    "emergencyReserve": 20000
+  },
+  "experience": "intermediaire",
+  "riskAttitude": {
+    "declared": "dynamique",
+    "reaction10": "buy",
+    "reaction20": "buy",
+    "confirmed": true
+  },
+  "goals": [
+    {
+      "id": "retraite",
+      "label": "Complément de retraite",
+      "capital": 75000,
+      "horizonYears": 20,
+      "targetAmount": 200000,
+      "monthlyContribution": 150,
+      "priority": "flexible"
+    }
+  ],
+  "constraints": {
+    "taxResidence": "France",
+    "preferences": "Aucune exclusion exprimée"
+  }
+}

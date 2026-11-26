@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "synthetic": true,
+  "id": "sam",
+  "title": "Des moyens, peu d’appétit",
+  "description": "Un patrimoine confortable ne remplace pas la volonté de prendre des risques.",
+  "identity": {
+    "displayName": "Sam",
+    "age": 52
+  },
+  "household": {
+    "monthlyIncome": 7000,
+    "monthlyExpenses": 3500,
+    "incomeStability": "stable",
+    "dependants": 1,
+    "debtServiceMonthly": 0
+  },
+  "assets": {
+    "liquidSavings": 420000,
+    "otherAssets": 350000,
+    "debts": 0,
+    "emergencyReserve": 40000
+  },
+  "experience": "experimente",
+  "riskAttitude": {
+    "declared": "prudent",
+    "reaction10": "sell",
+    "reaction20": "sell",
+    "confirmed": true
+  },
+  "goals": [
+    {
+      "id": "transmission",
+      "label": "Transmission à quinze ans",
+      "capital": 380000,
+      "horizonYears": 15,
+      "targetAmount": 430000,
+      "monthlyContribution": 0,
+      "priority": "flexible"
+    }
+  ],
+  "constraints": {
+    "taxResidence": "France",
+    "preferences": "Aucune exclusion exprimée"
+  }
+}

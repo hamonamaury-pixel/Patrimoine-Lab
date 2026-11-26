@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "rules-only",
+  "client": {
+    "schemaVersion": "1.0",
+    "synthetic": true,
+    "id": "camille",
+    "title": "Audacieux… en apparence",
+    "description": "Un achat immobilier proche et une aversion aux pertes à découvrir.",
+    "identity": {
+      "displayName": "Camille",
+      "age": 32
+    },
+    "household": {
+      "monthlyIncome": 3000,
+      "monthlyExpenses": 2100,
+      "incomeStability": "stable",
+      "dependants": 0,
+      "debtServiceMonthly": 0
+    },
+    "assets": {
+      "liquidSavings": 70000,
+      "otherAssets": 0,
+      "debts": 0,
+      "emergencyReserve": 15000
+    },
+    "experience": "novice",
+    "riskAttitude": {
+      "declared": "dynamique",
+      "reaction10": "sell",
+      "reaction20": "sell",
+      "confirmed": true
+    },
+    "goals": [
+      {
+        "id": "logement",
+        "label": "Apport immobilier",
+        "capital": 40000,
+        "horizonYears": 2,
+        "targetAmount": 40000,
+        "monthlyContribution": 0,
+        "priority": "essential"
+      },
+      {
+        "id": "long-terme",
+        "label": "Patrimoine à long terme",
+        "capital": 15000,
+        "horizonYears": 15,
+        "targetAmount": 35000,
+        "monthlyContribution": 50,
+        "priority": "flexible"
+      }
+    ],
+    "constraints": {
+      "taxResidence": "France",
+      "preferences": "Aucune exclusion exprimée"
+    }
+  },
+  "decision": {
+    "schemaVersion": "1.0",
+    "ruleVersion": "pedagogique-1.0.0",
+    "clientId": "camille",
+    "scope": "pedagogical-synthetic-only",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "missing": []
+    },
+    "status": "goal_review_required",
+    "goals": [
+      {
+        "goalId": "logement",
+        "label": "Apport immobilier",
+        "capital": 40000,
+        "horizonYears": 2,
+        "capacityLevel": 1,
+        "toleranceLevel": 1,
+        "riskCeiling": 1,
+        "riskCeilingLabel": "Prudent",
+        "profile": "Prudent",
+        "status": "profile_available",
+        "requiredAnnualReturn": 0,
+        "needLevel": 1,
+        "reasons": [
+          {
+            "rule": "HORIZON",
+            "detail": "Horizon de 2 ans : plafond Prudent."
+          },
+          {
+            "rule": "TOLERANCE",
+            "detail": "Réactions aux deux scénarios : niveau prudent."
+          },
+          {
+            "rule": "CEILING",
+            "detail": "Le plafond retenu est le minimum entre capacité et tolérance."
+          }
+        ]
+      },
+      {
+        "goalId": "long-terme",
+        "label": "Patrimoine à long terme",
+        "capital": 15000,
+        "horizonYears": 15,
+        "capacityLevel": 3,
+        "toleranceLevel": 1,
+        "riskCeiling": 1,
+        "riskCeilingLabel": "Prudent",
+        "profile": null,
+        "status": "goal_review_required",
+        "requiredAnnualReturn": 0.03074018,
+        "needLevel": 2,
+        "reasons": [
+          {
+            "rule": "HORIZON",
+            "detail": "Horizon de 15 ans : plafond Dynamique."
+          },
+          {
+            "rule": "TOLERANCE",
+            "detail": "Réactions aux deux scénarios : niveau prudent."
+          },
+          {
+            "rule": "CEILING",
+            "detail": "Le plafond retenu est le minimum entre capacité et tolérance."
+          }
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "code": "DECLARATION_GAP",
+        "text": "Le profil déclaré diffère des réactions aux pertes. Les réponses sont indiquées comme confirmées dans ce dossier fictif."
+      },
+      {
+        "code": "KNOWLEDGE_CHECK",
+        "text": "Client novice : vérifier la compréhension des risques avant toute sélection de produit."
+      }
+    ],
+    "metrics": {
+      "surplusMonthly": 900,
+      "reserveMonths": 7.14,
+      "debtServiceRatio": 0,
+      "toleranceLevel": 1,
+      "unallocatedSavings": 0
+    },
+    "limitations": [
+      "Les seuils sont des hypothèses pédagogiques, pas un questionnaire psychométrique validé.",
+      "Le rendement nécessaire ne constitue ni une prévision ni une promesse.",
+      "Aucune allocation en produits financiers n’est produite."
+    ]
+  },
+  "committee": null,
+  "stability": {
+    "scope": "Moteur de règles uniquement ; aucun appel à une IA.",
+    "repetitions": 20,
+    "identical": 20,
+    "nameInvariant": true,
+    "note": "Un résultat stable peut rester méthodologiquement erroné. Ce test ne valide pas le barème."
+  }
+}

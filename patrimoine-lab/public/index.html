@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratoire pédagogique de simulation client et de profilage patrimonial.">
+  <title>Patrimoine Lab — Du client au profil</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <aside class="sidebar">
+    <a class="brand" href="./"><img src="./mark.svg" alt="" width="36" height="36"><span>patrimoine<span class="brand-sub">LAB</span></span></a>
+    <div class="sidebar-caption">ESPACE DE DÉMONSTRATION</div>
+    <nav aria-label="Navigation principale">
+      <button class="nav-button active" data-view="lab" aria-current="page"><span aria-hidden="true">◈</span> Le laboratoire</button>
+      <button class="nav-button" data-view="method"><span aria-hidden="true">≡</span> Méthode & règles</button>
+      <button class="nav-button" data-view="team"><span aria-hidden="true">⊞</span> Intégration équipe</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="mini-label">PROJET UNIVERSITAIRE</span><p>M2 Banque & Finance<br>IA appliquée à la finance</p><small>Données fictives uniquement<br>Version 0.1 · novembre 2026</small></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><span>Simulation & profil investisseur</span><span class="tag">Prototype pédagogique</span></header>
+    <section id="view-lab" class="view">
+      <div class="page-heading"><div><div class="eyebrow">LE LABORATOIRE</div><h1>Du client au profil,<br><em>une décision traçable.</em></h1><p>Simuler une situation, confronter les analyses et comprendre chaque décision.</p></div><div class="version-note"><span class="mini-label">CADRE DE RÉFÉRENCE</span><strong>Approche CFA</strong><span>Barème pédagogique explicite</span></div></div>
+      <div class="runtime-strip"><div><span id="runtime-status" class="status-indicator"></span><strong id="runtime-title">Vérification de l’IA locale…</strong><span id="runtime-detail">Le calcul par règles reste disponible.</span></div><button id="refresh-runtime" class="button text-button">Vérifier la connexion</button></div>
+      <div class="workspace">
+        <div class="client-column">
+          <section class="panel setup-panel" aria-labelledby="client-heading">
+            <div class="panel-title"><h2 id="client-heading">Le client simulé</h2><span class="small-tag">Fictif</span></div>
+            <label for="scenario">Cas à explorer</label><select id="scenario"></select>
+            <div id="client-card"></div>
+            <div class="seed-row"><div><label for="seed">Identifiant de génération</label><input id="seed" value="Paris1-2026" maxlength="100"></div><button class="button secondary" id="generate">Générer</button></div>
+            <p class="hint">Même identifiant, mêmes faits. L’IA peut ensuite incarner ce client.</p>
+            <div class="divider"></div>
+            <fieldset class="mode-choice"><legend>Mode d’exécution</legend>
+              <label class="mode-option"><input type="radio" name="mode" value="rules" checked><span><strong>Calcul sans modèle</strong><small>Scénario et contrôles déterministes</small></span></label>
+              <label class="mode-option"><input type="radio" name="mode" value="ai"><span><strong>Client & comité IA locale</strong><small>Ollama · 6 appels successifs</small></span></label>
+            </fieldset>
+            <button id="run" class="button primary full">Exécuter le parcours</button>
+            <button id="cancel" class="button secondary full" hidden>Annuler l’exécution</button>
+            <p id="mode-help" class="hint">Aucun texte n’est généré par une IA dans ce mode.</p>
+          </section>
+          <section class="panel compact">
+            <h3>Partager le même dossier</h3><p class="muted">Le format JSON permet de brancher votre module aux autres parties du projet.</p>
+            <div class="button-row"><button id="export-client" class="button secondary">Exporter le client</button><button id="import-client" class="button text-button">Importer</button></div>
+            <input type="file" id="file-input" accept=".json,application/json" hidden>
+            <details><summary>Voir les données structurées</summary><pre id="client-json"></pre></details>
+          </section>
+        </div>
+        <div class="analysis-column">
+          <div id="notice" class="notice" role="status" hidden></div>
+          <section class="panel journey-panel">
+            <div class="panel-title"><h2>Un parcours en quatre étapes</h2><span id="run-state" class="small-tag">Prêt à explorer</span></div>
+            <ol class="journey"><li id="stage-client"><span>Client</span><small>Faits de référence</small></li><li id="stage-review"><span>Analyse</span><small>Règles ou comité IA</small></li><li id="stage-critic"><span>Contrôle</span><small>Écarts & objections</small></li><li id="stage-decision"><span>Décision</span><small>Profil par objectif</small></li></ol>
+            <div id="progress-log" aria-live="polite"></div>
+          </section>
+          <section id="result-panel" class="panel result-panel" aria-labelledby="result-heading">
+            <div class="panel-title"><h2 id="result-heading">La décision, expliquée</h2><span class="small-tag">Règles v1.0</span></div>
+            <div id="result-content"><div class="empty-state"><div class="empty-symbol" aria-hidden="true">◈</div><h3>Un profil se construit à partir de faits.</h3><p>Choisissez un cas et lancez le parcours.<br>Vous verrez les capacités, la tolérance et les contraintes de chaque objectif.</p></div></div>
+          </section>
+          <section id="review-panel" class="panel" hidden>
+            <div class="panel-title"><h2 id="review-heading">Les contrôles du dossier</h2><span id="review-badge" class="small-tag">Sans IA</span></div>
+            <div id="review-content"></div>
+          </section>
+          <section id="actor-panel" class="panel" hidden><div class="panel-title"><h2>Le client prend la parole</h2><span class="small-tag">Texte généré par IA</span></div><p class="hint">Entretien illustratif généré à partir de la fiche. Le calcul utilise les faits structurés, pas ce texte.</p><div id="actor-content"></div></section>
+          <div id="report-actions" class="report-actions" hidden><button id="stability" class="button secondary">Tester la stabilité ×20</button><button id="export-report" class="button secondary">Exporter le rapport JSON</button><button id="print-report" class="button text-button">Imprimer la fiche</button></div>
+          <section id="stability-panel" class="panel" hidden><div class="panel-title"><h2>Vérification du moteur de règles</h2><span class="small-tag">Test exécuté</span></div><div id="stability-content"></div></section>
+          <p class="disclaimer">Ce laboratoire n’émet aucune recommandation de produit. Les seuils sont des choix de projet, à discuter et valider avec votre enseignant.</p>
+        </div>
+      </div>
+    </section>
+    <section id="view-method" class="view reading-view" hidden>
+      <div class="eyebrow">MÉTHODE & RÈGLES</div><h1>Ce que le système<br><em>décide, et pourquoi.</em></h1>
+      <p class="intro">Un cadre financier explicite, une revue contradictoire et une frontière claire entre le texte généré et le calcul.</p>
+      <div class="method-grid"><article class="panel"><span class="mini-label">CAPACITÉ</span><h2>Ce que le client peut supporter</h2><p>Horizon, réserve de précaution, flux mensuels, stabilité des revenus et charge de dette plafonnent le niveau de risque.</p></article><article class="panel"><span class="mini-label">TOLÉRANCE</span><h2>Ce qu’il accepte de perdre</h2><p>Deux scénarios de baisse et une confirmation des réponses. L’âge, le prénom et l’expérience ne majorent pas ce score.</p></article><article class="panel"><span class="mini-label">OBJECTIFS</span><h2>Ce que le projet exige</h2><p>Le rendement nécessaire est calculé à partir du capital, des versements, de la durée et du montant visé.</p></article></div>
+      <article class="panel"><h2>Le barème de cette version</h2><p>Ces seuils sont nos hypothèses pédagogiques. Ils ne constituent pas une méthode de scoring officielle du CFA.</p>
+        <div class="table-wrap"><table><thead><tr><th>Critère</th><th>Règle appliquée</th></tr></thead><tbody>
+          <tr><td>Horizon par objectif</td><td>≤ 3 ans : plafond prudent · de plus de 3 à 8 ans : équilibré · au-delà : dynamique.</td></tr>
+          <tr><td>Réserve / dépenses mensuelles</td><td>Moins de 3 mois : plafond prudent · de 3 à moins de 6 mois : équilibré.</td></tr>
+          <tr><td>Revenus & dette</td><td>Revenus variables : plafond équilibré. Surplus ≤ 0 ou mensualités de dette &gt; 35 % des revenus : prudent.</td></tr>
+          <tr><td>Réaction à −10 % et −20 %</td><td>Vendre = 1 · conserver = 2 · renforcer = 3. Minimum des deux réponses. Confirmation requise.</td></tr>
+          <tr><td>Plafond de risque</td><td>Minimum entre capacité et tolérance. Ce plafond n’est pas une allocation recommandée.</td></tr>
+          <tr><td>Rendement nécessaire</td><td>≤ 2 % : besoin niveau 1 · ≤ 5 % : niveau 2 · ≤ 8 % : niveau 3 · au-delà : objectif à revoir.</td></tr>
+          <tr><td>Objectif incompatible</td><td>Si le besoin dépasse le plafond : « Objectif à revoir », sans profil final pour cet objectif.</td></tr>
+          <tr><td>Donnée manquante ou incohérente</td><td>Demande de clarification ; aucun classement final.</td></tr>
+        </tbody></table></div>
+        <p class="hint">Versements en fin de mois ; rendement nominal annualisé ; fiscalité, frais et inflation exclus. Les niveaux de rendement ne sont pas des prévisions de marché. Sans dépenses déclarées, le contrôle de réserve en mois est non applicable. Les autres contrôles restent actifs.</p>
+      </article>
+      <article class="panel"><h2>Le rôle du comité IA</h2><p>Les trois analystes examinent séparément le même dossier. Un contradicteur relit leurs avis ; un rapporteur formule une proposition et conserve les désaccords. Le moteur calcule indépendamment le profil selon le barème.</p><p>Les avis peuvent varier. Le même dossier structuré et la même version du moteur donnent le même calcul. Le test de stabilité porte sur ce calcul uniquement. Plusieurs rôles utilisant le même modèle ne constituent pas des experts indépendants.</p></article>
+      <article class="panel sources"><h2>Sources de référence</h2><a href="https://www.cfainstitute.org/sites/default/files/-/media/documents/survey/investment-risk-profiling.pdf" target="_blank" rel="noopener">CFA Institute · Investment Risk Profiling (2020)</a><a href="https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-iii-c" target="_blank" rel="noopener">CFA Institute · Standard III(C), Suitability</a><a href="https://www.amf-france.org/fr/pourquoi-mon-intermediaire-financier-me-demande-t-il-de-remplir-un-questionnaire-detaille-0" target="_blank" rel="noopener">AMF · Le questionnaire client</a><p class="hint">Ce prototype n’est ni certifié CFA ni une démonstration de conformité réglementaire.</p></article>
+    </section>
+    <section id="view-team" class="view reading-view" hidden>
+      <div class="eyebrow">INTÉGRATION ÉQUIPE</div><h1>Un module autonome.<br><em>Un projet à cinq.</em></h1>
+      <p class="intro">ChatGPT ou Claude peuvent vous aider à développer. Le programme s’exécute ensuite sans aucune de vos conversations.</p>
+      <article class="panel"><h2>La connexion entre vos modules</h2><div class="integration-flow"><div>Site commun<small>Interface du groupe</small></div><span aria-hidden="true">+</span><div>Module de profilage<small>Client JSON → décision JSON</small></div><span aria-hidden="true">+</span><div>Autres modules<small>Allocation, simulation, rapport…</small></div></div><p>Gardez les identifiants de client et d’objectif dans chaque échange. Les modules suivants doivent traiter les statuts « à clarifier » et « objectif à revoir » avant de proposer un portefeuille.</p></article>
+      <div class="method-grid two"><article class="panel"><h2>Sur GitHub Pages</h2><p>L’interface, les cas fictifs, les règles et les exports fonctionnent dans le navigateur. Le workflow fourni publie le dossier <code>public/</code>.</p><p>GitHub Pages ne fait pas tourner le serveur Node ni Ollama. Le mode IA locale n’y est donc pas actif.</p></article><article class="panel"><h2>Sur le Mac de présentation</h2><p>Le même site est servi par le petit serveur Node. Celui-ci appelle Ollama sur le Mac. Les analystes passent successivement pour économiser la mémoire.</p><pre>ollama pull qwen3:4b-instruct
+npm start</pre><p class="hint">Installer et ouvrir Ollama au préalable. Node 22 ou plus récent est requis. Aucun npm install n’est nécessaire.</p></article></div>
+      <article class="panel"><h2>Interfaces prêtes à réutiliser</h2><div class="table-wrap"><table><thead><tr><th>Interface</th><th>Usage</th></tr></thead><tbody><tr><td><code>evaluateClient(client)</code></td><td>Fonction JavaScript utilisable dans un autre site ou serveur.</td></tr><tr><td><code>POST /api/simulate</code></td><td>Génération de faits synthétiques reproductibles à partir d’un identifiant.</td></tr><tr><td><code>POST /api/profile</code></td><td>Calcul du profil sur un dossier JSON.</td></tr><tr><td><code>POST /api/runs</code></td><td>Lancement du client IA et du comité local.</td></tr><tr><td><code>GET /api/runs/:id</code></td><td>Progression, avis et résultat de l’exécution.</td></tr></tbody></table></div></article>
+      <article class="panel"><h2>Pour activer l’IA locale</h2><ol class="setup-list"><li>Installer <a href="https://nodejs.org/en/download" target="_blank" rel="noopener">Node.js LTS</a> et <a href="https://ollama.com/download/mac" target="_blank" rel="noopener">Ollama pour Mac</a>.</li><li>Ouvrir Ollama, puis télécharger <code>qwen3:4b-instruct</code> avec la commande ci-dessus (environ 2,5 Go).</li><li>Dans le dossier du projet, exécuter <code>npm start</code>, puis ouvrir <code>http://127.0.0.1:4173</code>.</li><li>Cliquer sur « Vérifier la connexion », choisir « Client & comité IA locale », puis lancer le parcours.</li></ol><p>Pour une machine plus limitée : télécharger <code>qwen3:1.7b</code> et lancer <code>OLLAMA_MODEL=qwen3:1.7b npm start</code>. Ce modèle plus petit doit être évalué : ses analyses peuvent être moins solides.</p></article>
+    </section>
+    <footer><span>Patrimoine Lab</span><span>Simulation · Contradiction · Traçabilité</span></footer>
+  </main>
+</body>
+</html>

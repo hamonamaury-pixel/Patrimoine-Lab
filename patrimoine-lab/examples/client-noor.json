@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "synthetic": true,
+  "id": "noor",
+  "title": "Un objectif à revoir",
+  "description": "Doubler le capital en deux ans : le rendement nécessaire déclenche une alerte.",
+  "identity": {
+    "displayName": "Noor",
+    "age": 35
+  },
+  "household": {
+    "monthlyIncome": 3000,
+    "monthlyExpenses": 2100,
+    "incomeStability": "stable",
+    "dependants": 0,
+    "debtServiceMonthly": 0
+  },
+  "assets": {
+    "liquidSavings": 70000,
+    "otherAssets": 0,
+    "debts": 0,
+    "emergencyReserve": 15000
+  },
+  "experience": "novice",
+  "riskAttitude": {
+    "declared": "dynamique",
+    "reaction10": "buy",
+    "reaction20": "buy",
+    "confirmed": true
+  },
+  "goals": [
+    {
+      "id": "projet",
+      "label": "Projet à deux ans",
+      "capital": 55000,
+      "horizonYears": 2,
+      "targetAmount": 110000,
+      "monthlyContribution": 0,
+      "priority": "essential"
+    }
+  ],
+  "constraints": {
+    "taxResidence": "France",
+    "preferences": "Aucune exclusion exprimée"
+  }
+}

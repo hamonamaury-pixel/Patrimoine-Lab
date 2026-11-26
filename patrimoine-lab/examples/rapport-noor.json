@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "rules-only",
+  "client": {
+    "schemaVersion": "1.0",
+    "synthetic": true,
+    "id": "noor",
+    "title": "Un objectif à revoir",
+    "description": "Doubler le capital en deux ans : le rendement nécessaire déclenche une alerte.",
+    "identity": {
+      "displayName": "Noor",
+      "age": 35
+    },
+    "household": {
+      "monthlyIncome": 3000,
+      "monthlyExpenses": 2100,
+      "incomeStability": "stable",
+      "dependants": 0,
+      "debtServiceMonthly": 0
+    },
+    "assets": {
+      "liquidSavings": 70000,
+      "otherAssets": 0,
+      "debts": 0,
+      "emergencyReserve": 15000
+    },
+    "experience": "novice",
+    "riskAttitude": {
+      "declared": "dynamique",
+      "reaction10": "buy",
+      "reaction20": "buy",
+      "confirmed": true
+    },
+    "goals": [
+      {
+        "id": "projet",
+        "label": "Projet à deux ans",
+        "capital": 55000,
+        "horizonYears": 2,
+        "targetAmount": 110000,
+        "monthlyContribution": 0,
+        "priority": "essential"
+      }
+    ],
+    "constraints": {
+      "taxResidence": "France",
+      "preferences": "Aucune exclusion exprimée"
+    }
+  },
+  "decision": {
+    "schemaVersion": "1.0",
+    "ruleVersion": "pedagogique-1.0.0",
+    "clientId": "noor",
+    "scope": "pedagogical-synthetic-only",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "missing": []
+    },
+    "status": "goal_review_required",
+    "goals": [
+      {
+        "goalId": "projet",
+        "label": "Projet à deux ans",
+        "capital": 55000,
+        "horizonYears": 2,
+        "capacityLevel": 1,
+        "toleranceLevel": 3,
+        "riskCeiling": 1,
+        "riskCeilingLabel": "Prudent",
+        "profile": null,
+        "status": "goal_review_required",
+        "requiredAnnualReturn": 0.41421356,
+        "needLevel": 4,
+        "reasons": [
+          {
+            "rule": "HORIZON",
+            "detail": "Horizon de 2 ans : plafond Prudent."
+          },
+          {
+            "rule": "TOLERANCE",
+            "detail": "Réactions aux deux scénarios : niveau dynamique."
+          },
+          {
+            "rule": "CEILING",
+            "detail": "Le plafond retenu est le minimum entre capacité et tolérance."
+          }
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "code": "KNOWLEDGE_CHECK",
+        "text": "Client novice : vérifier la compréhension des risques avant toute sélection de produit."
+      }
+    ],
+    "metrics": {
+      "surplusMonthly": 900,
+      "reserveMonths": 7.14,
+      "debtServiceRatio": 0,
+      "toleranceLevel": 3,
+      "unallocatedSavings": 0
+    },
+    "limitations": [
+      "Les seuils sont des hypothèses pédagogiques, pas un questionnaire psychométrique validé.",
+      "Le rendement nécessaire ne constitue ni une prévision ni une promesse.",
+      "Aucune allocation en produits financiers n’est produite."
+    ]
+  },
+  "committee": null,
+  "stability": {
+    "scope": "Moteur de règles uniquement ; aucun appel à une IA.",
+    "repetitions": 20,
+    "identical": 20,
+    "nameInvariant": true,
+    "note": "Un résultat stable peut rester méthodologiquement erroné. Ce test ne valide pas le barème."
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "client": "camille",
+    "status": "goal_review_required",
+    "goals": [
+      {
+        "goal": "logement",
+        "profile": "Prudent",
+        "ceiling": "Prudent",
+        "requiredReturn": 0
+      },
+      {
+        "goal": "long-terme",
+        "profile": null,
+        "ceiling": "Prudent",
+        "requiredReturn": 0.03074018
+      }
+    ],
+    "repetitions": 20
+  },
+  {
+    "client": "alex",
+    "status": "profile_available",
+    "goals": [
+      {
+        "goal": "retraite",
+        "profile": "Dynamique",
+        "ceiling": "Dynamique",
+        "requiredReturn": 0.03472329
+      }
+    ],
+    "repetitions": 20
+  },
+  {
+    "client": "lou",
+    "status": "profile_available",
+    "goals": [
+      {
+        "goal": "capital",
+        "profile": "Prudent",
+        "ceiling": "Prudent",
+        "requiredReturn": 0.00610144
+      }
+    ],
+    "repetitions": 20
+  },
+  {
+    "client": "sam",
+    "status": "profile_available",
+    "goals": [
+      {
+        "goal": "transmission",
+        "profile": "Prudent",
+        "ceiling": "Prudent",
+        "requiredReturn": 0.00827498
+      }
+    ],
+    "repetitions": 20
+  },
+  {
+    "client": "noor",
+    "status": "goal_review_required",
+    "goals": [
+      {
+        "goal": "projet",
+        "profile": null,
+        "ceiling": "Prudent",
+        "requiredReturn": 0.41421356
+      }
+    ],
+    "repetitions": 20
+  },
+  {
+    "client": "incomplet",
+    "status": "clarification_required",
+    "goals": [],
+    "repetitions": 20
+  }
+]

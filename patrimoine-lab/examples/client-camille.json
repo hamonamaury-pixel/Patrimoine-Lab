@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "synthetic": true,
+  "id": "camille",
+  "title": "Audacieux… en apparence",
+  "description": "Un achat immobilier proche et une aversion aux pertes à découvrir.",
+  "identity": {
+    "displayName": "Camille",
+    "age": 32
+  },
+  "household": {
+    "monthlyIncome": 3000,
+    "monthlyExpenses": 2100,
+    "incomeStability": "stable",
+    "dependants": 0,
+    "debtServiceMonthly": 0
+  },
+  "assets": {
+    "liquidSavings": 70000,
+    "otherAssets": 0,
+    "debts": 0,
+    "emergencyReserve": 15000
+  },
+  "experience": "novice",
+  "riskAttitude": {
+    "declared": "dynamique",
+    "reaction10": "sell",
+    "reaction20": "sell",
+    "confirmed": true
+  },
+  "goals": [
+    {
+      "id": "logement",
+      "label": "Apport immobilier",
+      "capital": 40000,
+      "horizonYears": 2,
+      "targetAmount": 40000,
+      "monthlyContribution": 0,
+      "priority": "essential"
+    },
+    {
+      "id": "long-terme",
+      "label": "Patrimoine à long terme",
+      "capital": 15000,
+      "horizonYears": 15,
+      "targetAmount": 35000,
+      "monthlyContribution": 50,
+      "priority": "flexible"
+    }
+  ],
+  "constraints": {
+    "taxResidence": "France",
+    "preferences": "Aucune exclusion exprimée"
+  }
+}
